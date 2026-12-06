@@ -53,8 +53,8 @@ export default function CentralDeAcessoPage() {
             sizes="(min-width: 640px) 168px, 140px"
             className="h-auto w-[140px] sm:w-[168px]"
           />
-          <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{config.marca}</h1>
-          <p className="mt-2 max-w-sm text-base text-muted sm:text-lg">{config.frase}</p>
+          <h1 className="sr-only">{config.marca}</h1>
+          <p className="mt-5 max-w-sm text-base text-muted sm:text-lg">{config.frase}</p>
         </header>
 
         <main id="conteudo" className="mt-12 flex-1 sm:mt-14">
