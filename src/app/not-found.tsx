@@ -2,6 +2,7 @@ import { ArrowLeft, FolderGit2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SiteShell } from "@/components/layout/site-shell";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
+    <SiteShell>
     <section className="relative isolate flex min-h-[80svh] items-center overflow-hidden pt-24 pb-16">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid mask-radial" />
       <div className="mx-auto max-w-2xl px-5 text-center sm:px-8">
@@ -34,5 +36,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SiteShell>
   );
 }

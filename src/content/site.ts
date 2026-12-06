@@ -56,7 +56,8 @@ export const siteConfig = {
   analytics: {
     scriptUrl: "https://analytics.yvtech.com.br/script.js",
     websiteId: "d0eb9967-ca96-4337-b88e-7b3a7ee8233e",
-    domain: "portfolio.yvtech.com.br",
+    /** Domínios contados, separados por vírgula (yvtech.com.br é o da /central). */
+    domain: "portfolio.yvtech.com.br,yvtech.com.br",
   },
 
   photo: {
