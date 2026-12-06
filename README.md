@@ -42,6 +42,8 @@ Nenhum texto fica preso nos componentes. Tudo está em `src/content/`:
 | `stack.ts` | Grupos de tecnologias e a faixa animada |
 | `education.ts` | Formação |
 
+**Central de Acesso (`/links`, bio do Instagram @useyvtech):** todos os links, o WhatsApp, a mensagem inicial e os textos ficam em `src/content/links.ts`. O card **Suporte técnico** só aparece quando `suporte.url` tiver um endereço completo com `https://`. A página tem tema próprio (azul-petróleo e verde-água), não usa o cabeçalho nem o rodapé do portfólio, e cada clique conta no Umami (`links-commerce`, `links-vitta`, `links-whatsapp`, `links-suporte`, `links-instagram`).
+
 **Links de projeto:** preencha `links.demo` e/ou `links.github` em `projects.ts`. Campo vazio não gera botão.
 **Telas reais:** coloque as imagens em `public/projetos/<projeto>/` e liste em `images`. Sem imagens, o projeto usa a ilustração em código (`mockup`).
 **Currículo:** substitua `public/curriculo-yasmin-vitoria.pdf` (o botão "Currículo" baixa esse arquivo).

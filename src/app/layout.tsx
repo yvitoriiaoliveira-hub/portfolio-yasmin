@@ -4,10 +4,6 @@ import { Geist_Mono, Inter, Sora } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
-import { BackToTop } from "@/components/layout/back-to-top";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/content/site";
 
@@ -59,21 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       className={`${sora.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <body className="min-h-dvh">
-        <a
-          href="#conteudo"
-          className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform focus:translate-y-0"
-        >
-          Pular para o conteúdo
-        </a>
-        <Providers>
-          <ScrollProgress />
-          <Header />
-          <main id="conteudo" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-          <BackToTop />
-        </Providers>
+        <Providers>{children}</Providers>
         {/* Estatísticas de acesso da Vercel (só funcionam quando o site roda na Vercel) */}
         {process.env.VERCEL ? <Analytics /> : null}
         {/* Estatísticas de visitas (Umami): sem cookies; só conta no domínio oficial */}
