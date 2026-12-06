@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { centralDeAcesso as config } from "@/content/links";
+import { centralDeAcesso as config } from "@/content/central";
 import { loadLogo, ogSize } from "@/lib/og-card";
 
 export const alt = config.seo.titulo;

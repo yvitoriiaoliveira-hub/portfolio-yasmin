@@ -174,10 +174,10 @@
   box-shadow: var(--shadow-card);
 }
 
-/* ───────────── Central de Acesso (/links) ─────────────
+/* ───────────── Central de Acesso (/central) ─────────────
    Tema próprio da YV Tech: azul-petróleo e verde profundo, com detalhes em verde-água.
    Fica sempre escuro, seja qual for o tema escolhido no portfólio. */
-.tema-links {
+.tema-central {
   --background: #031417;
   --surface: #0a2126;
   --surface-2: #0e2b31;
@@ -206,18 +206,18 @@
   color: var(--foreground);
 }
 
-.tema-links ::selection {
+.tema-central ::selection {
   background: var(--primary);
   color: var(--primary-foreground);
 }
 
-@keyframes links-entrada {
+@keyframes central-entrada {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@utility links-entrada {
-  animation: links-entrada 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+@utility central-entrada {
+  animation: central-entrada 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ───────────── Troca de tema (transição circular) ───────────── */

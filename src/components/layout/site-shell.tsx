@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 
-/** Moldura do portfólio: cabeçalho, conteúdo e rodapé. A página /links não usa. */
+/** Moldura do portfólio: cabeçalho, conteúdo e rodapé. A página /central não usa. */
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>

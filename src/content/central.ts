@@ -1,11 +1,38 @@
 /**
- * YV Tech — Central de Acesso (página /links, usada na bio do Instagram).
+ * YV Tech — Central de Acesso (página /central, usada na bio do Instagram).
  * Todos os links, o telefone e as mensagens da página ficam só aqui.
  */
 
 export const centralDeAcesso = {
   marca: "YV Tech",
   frase: "Tecnologia que simplifica. Soluções que evoluem.",
+  /** Endereço oficial da página (canonical e compartilhamento). */
+  enderecoPublico: "https://yvtech.com.br/central",
+
+  quemSomos: {
+    titulo: "Quem somos",
+    chamada: "Sistemas de gestão feitos para o dia a dia.",
+    texto:
+      "A YV Tech desenvolve sistemas próprios para comércios, clínicas e profissionais organizarem a rotina em um só lugar, com tecnologia simples de usar.",
+    pilares: [
+      {
+        icone: "codigo",
+        titulo: "Sistemas próprios",
+        texto: "Criados e mantidos pela YV Tech.",
+      },
+      {
+        icone: "sacola",
+        titulo: "Para o comércio",
+        texto: "PDV, etiquetas e estoque para lojas de roupas e calçados.",
+      },
+      {
+        icone: "estetoscopio",
+        titulo: "Para a saúde",
+        texto: "Agenda e atendimentos para clínicas e consultórios.",
+      },
+    ],
+  },
+
   chamada: "Encontre sua solução.",
   textoComplementar: "Conheça nossos sistemas e encontre o canal ideal para falar com nossa equipe.",
 
@@ -54,6 +81,7 @@ export const centralDeAcesso = {
 } as const;
 
 export type IconeDestino = "comercio" | "saude" | "whatsapp" | "suporte";
+export type IconePilar = (typeof centralDeAcesso.quemSomos.pilares)[number]["icone"];
 
 export type Destino = {
   id: string;
@@ -61,8 +89,8 @@ export type Destino = {
   descricao: string;
   href: string;
   icone: IconeDestino;
-  /** Produtos ganham destaque visual. */
-  destaque: boolean;
+  /** Etiqueta do card: "Sistema" ou "Atendimento". */
+  etiqueta: "Sistema" | "Atendimento";
   /** Texto curto do indicador de navegação. */
   acao: string;
   /** Nome do evento contado no Umami. */
@@ -92,18 +120,18 @@ export function destinos(config = centralDeAcesso): Destino[] {
       ...sistemas.commerce,
       href: sistemas.commerce.url,
       icone: "comercio",
-      destaque: true,
+      etiqueta: "Sistema",
       acao: "Acessar sistema",
-      evento: "links-commerce",
+      evento: "central-commerce",
     },
     {
       id: "vitta",
       ...sistemas.vitta,
       href: sistemas.vitta.url,
       icone: "saude",
-      destaque: true,
+      etiqueta: "Sistema",
       acao: "Acessar sistema",
-      evento: "links-vitta",
+      evento: "central-vitta",
     },
     {
       id: "whatsapp",
@@ -111,9 +139,9 @@ export function destinos(config = centralDeAcesso): Destino[] {
       descricao: whatsapp.descricao,
       href: linkWhatsapp(whatsapp.numero, whatsapp.mensagem),
       icone: "whatsapp",
-      destaque: false,
+      etiqueta: "Atendimento",
       acao: "Iniciar conversa",
-      evento: "links-whatsapp",
+      evento: "central-whatsapp",
     },
   ];
 
@@ -124,9 +152,9 @@ export function destinos(config = centralDeAcesso): Destino[] {
       descricao: suporte.descricao,
       href: suporte.url.trim(),
       icone: "suporte",
-      destaque: false,
+      etiqueta: "Atendimento",
       acao: "Abrir suporte",
-      evento: "links-suporte",
+      evento: "central-suporte",
     });
   }
 
