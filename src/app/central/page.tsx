@@ -33,9 +33,11 @@ const ano = new Date().getFullYear();
 
 export default function CentralDeAcessoPage() {
   const lista = destinos();
+  /** O Quem somos é o primeiro card, antes dos destinos. */
+  const totalCards = lista.length + 1;
 
   return (
-    <div className="tema-central flex min-h-dvh flex-col">
+    <div className="tema-central fundo-central flex min-h-dvh flex-col">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,#000_10%,transparent_60%)]"
@@ -56,11 +58,9 @@ export default function CentralDeAcessoPage() {
           <p className="mt-5 max-w-sm text-base text-muted sm:text-lg">{config.frase}</p>
         </header>
 
-        <main id="conteudo" className="mt-10 flex-1 sm:mt-12">
-          <QuemSomos />
-
-          <section aria-labelledby="titulo-solucoes" className="mt-12 sm:mt-14">
-            <div className="central-entrada text-center [animation-delay:160ms]">
+        <main id="conteudo" className="mt-12 flex-1 sm:mt-14">
+          <section aria-labelledby="titulo-solucoes">
+            <div className="central-entrada text-center [animation-delay:80ms]">
               <h2 id="titulo-solucoes" className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
                 {config.chamada}
               </h2>
@@ -69,11 +69,14 @@ export default function CentralDeAcessoPage() {
 
             {/* auto-rows-fr: todas as linhas com a mesma altura, então todos os cards ficam do mesmo tamanho */}
             <ul className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2">
+              <li>
+                <QuemSomos destinos={lista} atraso={160} />
+              </li>
               {lista.map((destino, indice) => (
                 <li
                   key={destino.id}
                   className={cn(
-                    lista.length % 2 === 1 &&
+                    totalCards % 2 === 1 &&
                       indice === lista.length - 1 &&
                       "sm:col-span-2 sm:w-[calc(50%-0.5rem)] sm:justify-self-center",
                   )}

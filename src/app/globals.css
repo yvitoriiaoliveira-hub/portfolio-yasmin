@@ -197,13 +197,17 @@
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -30px rgba(0, 0, 0, 0.85);
 
   color-scheme: dark;
+  color: var(--foreground);
+}
+
+/* Fundo da página (a janela do Quem somos usa só as cores acima) */
+.fundo-central {
   background-color: var(--background);
   background-image:
     radial-gradient(ellipse 70% 45% at 50% -8%, rgba(63, 224, 197, 0.16), transparent 70%),
     radial-gradient(ellipse 60% 50% at 0% 100%, rgba(8, 94, 84, 0.32), transparent 70%),
     radial-gradient(ellipse 55% 45% at 100% 70%, rgba(6, 64, 86, 0.38), transparent 70%),
     linear-gradient(180deg, #04191d 0%, #031417 55%, #02100f 100%);
-  color: var(--foreground);
 }
 
 .tema-central ::selection {
@@ -213,6 +217,16 @@
 
 @keyframes central-entrada {
   from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes central-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes central-subir {
+  from { opacity: 0; transform: translateY(32px); }
   to { opacity: 1; transform: translateY(0); }
 }
 

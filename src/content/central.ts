@@ -11,6 +11,12 @@ export const centralDeAcesso = {
 
   quemSomos: {
     titulo: "Quem somos",
+    /** Card que abre a janela do Quem somos. */
+    card: {
+      descricao: "Conheça a YV Tech e o que fazemos.",
+      etiqueta: "Institucional",
+      acao: "Saiba mais",
+    },
     chamada: "Sistemas de gestão feitos para o dia a dia.",
     texto:
       "A YV Tech desenvolve sistemas próprios para comércios, clínicas e profissionais organizarem a rotina em um só lugar, com tecnologia simples de usar.",
@@ -80,7 +86,7 @@ export const centralDeAcesso = {
   },
 } as const;
 
-export type IconeDestino = "comercio" | "saude" | "whatsapp" | "suporte";
+export type IconeDestino = "comercio" | "saude" | "whatsapp" | "suporte" | "institucional";
 export type IconePilar = (typeof centralDeAcesso.quemSomos.pilares)[number]["icone"];
 
 export type Destino = {
