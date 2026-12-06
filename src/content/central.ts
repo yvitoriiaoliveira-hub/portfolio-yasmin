@@ -17,26 +17,28 @@ export const centralDeAcesso = {
       etiqueta: "Institucional",
       acao: "Saiba mais",
     },
-    chamada: "Sistemas de gestão feitos para o dia a dia.",
+    chamada: "Gestão inteligente para empresas que querem crescer.",
     texto:
-      "A YV Tech desenvolve sistemas próprios para comércios, clínicas e profissionais organizarem a rotina em um só lugar, com tecnologia simples de usar.",
+      "A YV Tech transforma a maneira como empresas organizam sua rotina, conectam processos e gerenciam seus negócios. Tudo isso por meio de sistemas desenvolvidos para simplificar o dia a dia e impulsionar resultados.",
     pilares: [
       {
         icone: "codigo",
-        titulo: "Sistemas próprios",
-        texto: "Criados e mantidos pela YV Tech.",
+        titulo: "Tecnologia própria",
+        texto: "Desenvolvemos nossas próprias soluções, pensando nas necessidades reais de cada negócio.",
       },
       {
         icone: "sacola",
-        titulo: "Para o comércio",
-        texto: "PDV, etiquetas e estoque para lojas de roupas e calçados.",
+        titulo: "Gestão para o varejo",
+        texto: "Mais controle sobre produtos, estoque, vendas e financeiro da sua loja.",
       },
       {
         icone: "estetoscopio",
-        titulo: "Para a saúde",
-        texto: "Agenda e atendimentos para clínicas e consultórios.",
+        titulo: "Gestão para a saúde",
+        texto: "Mais organização para agendas, pacientes e rotinas administrativas da sua clínica.",
       },
     ],
+    /** Título da lista de atalhos dentro da janela. */
+    tituloSolucoes: "Conheça nossas soluções",
   },
 
   chamada: "Encontre sua solução.",

@@ -53,10 +53,10 @@ export function QuemSomos({ destinos, atraso = 0 }: QuemSomosProps) {
           </div>
 
           <div className="overflow-y-auto px-5 pt-6 pb-8 sm:px-7">
-            <Dialog.Title className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+            <Dialog.Title className="font-display text-[1.75rem] leading-[1.15] font-semibold tracking-tight text-foreground sm:text-[2rem]">
               {quemSomos.chamada}
             </Dialog.Title>
-            <Dialog.Description className="mt-3 text-base leading-relaxed text-muted">{quemSomos.texto}</Dialog.Description>
+            <Dialog.Description className="mt-4 text-base leading-relaxed text-muted">{quemSomos.texto}</Dialog.Description>
 
             <ul className="mt-6 grid gap-4 border-t border-border pt-6">
               {quemSomos.pilares.map((pilar) => (
@@ -73,7 +73,7 @@ export function QuemSomos({ destinos, atraso = 0 }: QuemSomosProps) {
             </ul>
 
             <div className="mt-8 border-t border-border pt-6">
-              <h3 className="text-sm font-semibold text-foreground">Nossas opções</h3>
+              <h3 className="font-display text-base font-semibold text-foreground">{quemSomos.tituloSolucoes}</h3>
               <ul className="mt-3 grid gap-2">
                 {destinos.map((destino) => (
                   <li key={destino.id}>
