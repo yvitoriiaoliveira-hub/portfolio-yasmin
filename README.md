@@ -78,9 +78,13 @@ O site roda na VPS em Docker (`/opt/portfolio`): contêiner do site + PostgreSQL
 | `deploy/nginx-portfolio.yvtech.com.br.conf` | Endereço no Nginx (o HTTPS é acrescentado pelo certbot) |
 | `deploy/publicar-daqui.sh` | Publica a partir deste computador: monta a imagem aqui e envia pronta |
 | `deploy/ativar-publicacao-automatica.sh` | Rodar uma vez: cria a chave restrita de publicação, cadastra na VPS e guarda nos segredos do GitHub |
-| `deploy/github-actions-publicar.yml.modelo` | Publicação automática a cada push (ativa depois do script acima) |
+| `.github/workflows/publicar.yml` | Publicação automática: cada merge na `main` publica na VPS |
 
-Publicar uma versão nova:
+Publicar uma versão nova: **é automático**. Cada merge na `main` roda a esteira do GitHub Actions (Actions → Publicar na VPS), que monta a imagem, envia para a VPS e confere se o site respondeu. Leva uns 5 minutos.
+
+Antes da primeira publicação automática, rode uma vez `bash deploy/ativar-publicacao-automatica.sh` (sem isso a esteira para avisando que faltam os segredos).
+
+Para publicar a partir deste computador, sem a esteira:
 
 ```bash
 bash deploy/publicar-daqui.sh

@@ -39,4 +39,4 @@ ssh-keyscan -t ed25519 "$VPS_HOST" 2>/dev/null > "$TMP/known_hosts"
 
 echo
 echo "✓ Pronto. A cópia local da chave foi apagada."
-echo "  Falta só ativar o workflow (.github/workflows/publicar.yml) — peça ao Claude."
+echo "  A partir de agora, cada merge na main publica sozinho (Actions → Publicar na VPS)."
