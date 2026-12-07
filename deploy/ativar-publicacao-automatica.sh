@@ -32,7 +32,16 @@ printf 'restrict,command="/opt/portfolio/deploy.sh" %s\n' "$(cat "$TMP/id.pub")"
     "sed -i '/$NOME/d' ~/.ssh/authorized_keys && cat >> ~/.ssh/authorized_keys && echo '   chave cadastrada'"
 
 echo "→ 3/3 Guardando nos segredos do GitHub..."
-ssh-keyscan -t ed25519 "$VPS_HOST" 2>/dev/null > "$TMP/known_hosts"
+for tentativa in 1 2 3 4 5; do
+  ssh-keyscan -4 -T 10 -t ed25519 "$VPS_HOST" 2>/dev/null > "$TMP/known_hosts" || true
+  [ -s "$TMP/known_hosts" ] && break
+  echo "   a VPS não respondeu a identidade (tentativa $tentativa de 5)..."
+  sleep 3
+done
+if [ ! -s "$TMP/known_hosts" ]; then
+  echo "✗ Não consegui ler a identidade da VPS. Nada foi gravado no GitHub; rode de novo." >&2
+  exit 1
+fi
 "$GH" secret set VPS_DEPLOY_KEY -R "$REPO" < "$TMP/id"
 "$GH" secret set VPS_KNOWN_HOSTS -R "$REPO" < "$TMP/known_hosts"
 "$GH" secret set VPS_HOST -R "$REPO" -b "$VPS_HOST"
