@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Gift } from "lucide-react";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { ExternalLink } from "@/components/shared/external-link";
@@ -22,12 +22,14 @@ type ConteudoProps = {
   descricao: string;
   acao: string;
   destaque?: boolean;
+  /** Selo de teste grátis, logo abaixo do título. */
+  selo?: string;
   /** Ícone do indicador de navegação (padrão: seta para fora). */
   indicador?: ReactNode;
 };
 
 /** Miolo do card: ícone, etiqueta, título, descrição e indicador. */
-export function CardConteudo({ icone, etiqueta, titulo, descricao, acao, destaque, indicador }: ConteudoProps) {
+export function CardConteudo({ icone, etiqueta, titulo, descricao, acao, destaque, selo, indicador }: ConteudoProps) {
   return (
     <>
       {/* Brilho discreto no topo do card */}
@@ -57,6 +59,12 @@ export function CardConteudo({ icone, etiqueta, titulo, descricao, acao, destaqu
       <span className="mt-5 block font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
         {titulo}
       </span>
+      {selo ? (
+        <span className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
+          <Gift aria-hidden="true" className="size-4" />
+          {selo}
+        </span>
+      ) : null}
       <span className="mt-2 block text-base leading-relaxed text-muted">{descricao}</span>
 
       <span className="mt-auto flex items-center gap-1.5 pt-5 text-[0.95rem] font-semibold text-primary">
@@ -90,6 +98,7 @@ export function DestinoCard({ destino, atraso = 0, className }: DestinoCardProps
         descricao={destino.descricao}
         acao={destino.acao}
         destaque={destino.etiqueta !== "Atendimento"}
+        selo={destino.selo}
       />
     </ExternalLink>
   );

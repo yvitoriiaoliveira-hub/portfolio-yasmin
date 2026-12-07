@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
+import { Gift } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 
 import { DestinoCard } from "@/components/central/destino-card";
@@ -56,6 +57,12 @@ export default function CentralDeAcessoPage() {
           />
           <h1 className="sr-only">{config.marca}</h1>
           <p className="mt-5 max-w-sm text-base text-muted sm:text-lg">{config.frase}</p>
+          {config.testeGratis.destaque.trim() ? (
+            <p className="mt-6 inline-flex max-w-md items-center gap-2 rounded-2xl border border-primary/40 bg-primary-soft px-4 py-2.5 text-left text-[0.95rem] font-semibold text-foreground">
+              <Gift aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              {config.testeGratis.destaque}
+            </p>
+          ) : null}
         </header>
 
         <main id="conteudo" className="mt-12 flex-1 sm:mt-14">
