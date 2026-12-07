@@ -36,6 +36,11 @@ export const centralDeAcesso = {
         titulo: "Gestão para a saúde",
         texto: "Mais organização para agendas, pacientes e rotinas administrativas da sua clínica.",
       },
+      {
+        icone: "sobMedida",
+        titulo: "Projetos sob medida",
+        texto: "Sistemas exclusivos, desenvolvidos a partir das necessidades da sua empresa.",
+      },
     ],
     /** Título da lista de atalhos dentro da janela. */
     tituloSolucoes: "Conheça nossas soluções",
@@ -47,7 +52,7 @@ export const centralDeAcesso = {
   seo: {
     titulo: "YV Tech | Nossas soluções e atendimento",
     descricao:
-      "YV Tech: YV Commerce, gestão inteligente para o seu comércio, e YV Vitta, gestão inteligente para clínicas e profissionais. Fale com a nossa equipe pelo WhatsApp.",
+      "YV Tech: YV Commerce, gestão inteligente para o seu comércio, YV Vitta, gestão inteligente para clínicas e profissionais, e sistemas sob medida para a sua empresa. Fale com a nossa equipe pelo WhatsApp.",
   },
 
   instagram: {
@@ -66,6 +71,14 @@ export const centralDeAcesso = {
       descricao: "Gestão inteligente para clínicas e profissionais.",
       url: "https://vitta.yvtech.com.br",
     },
+  },
+
+  /** Sistema exclusivo para uma empresa: o pedido chega pelo WhatsApp, com mensagem própria. */
+  sobMedida: {
+    titulo: "Sistema sob medida",
+    descricao: "Um sistema exclusivo, criado a partir da necessidade da sua empresa.",
+    mensagem:
+      "Olá! Conheci a YV Tech pelo Instagram e gostaria de conversar sobre um sistema sob medida para a minha empresa.",
   },
 
   whatsapp: {
@@ -88,7 +101,7 @@ export const centralDeAcesso = {
   },
 } as const;
 
-export type IconeDestino = "comercio" | "saude" | "whatsapp" | "suporte" | "institucional";
+export type IconeDestino = "comercio" | "saude" | "sobMedida" | "whatsapp" | "suporte" | "institucional";
 export type IconePilar = (typeof centralDeAcesso.quemSomos.pilares)[number]["icone"];
 
 export type Destino = {
@@ -97,8 +110,8 @@ export type Destino = {
   descricao: string;
   href: string;
   icone: IconeDestino;
-  /** Etiqueta do card: "Sistema" ou "Atendimento". */
-  etiqueta: "Sistema" | "Atendimento";
+  /** Etiqueta do card. */
+  etiqueta: "Sistema" | "Sob medida" | "Atendimento";
   /** Texto curto do indicador de navegação. */
   acao: string;
   /** Nome do evento contado no Umami. */
@@ -121,7 +134,7 @@ export function enderecoValido(url: string) {
 
 /** Cards da página, na ordem em que aparecem. O suporte só entra quando tiver endereço. */
 export function destinos(config = centralDeAcesso): Destino[] {
-  const { sistemas, whatsapp, suporte } = config;
+  const { sistemas, sobMedida, whatsapp, suporte } = config;
   const lista: Destino[] = [
     {
       id: "commerce",
@@ -140,6 +153,16 @@ export function destinos(config = centralDeAcesso): Destino[] {
       etiqueta: "Sistema",
       acao: "Acessar sistema",
       evento: "central-vitta",
+    },
+    {
+      id: "sob-medida",
+      titulo: sobMedida.titulo,
+      descricao: sobMedida.descricao,
+      href: linkWhatsapp(whatsapp.numero, sobMedida.mensagem),
+      icone: "sobMedida",
+      etiqueta: "Sob medida",
+      acao: "Solicitar projeto",
+      evento: "central-sob-medida",
     },
     {
       id: "whatsapp",

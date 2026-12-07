@@ -40,7 +40,7 @@ export function QuemSomos({ destinos, atraso = 0 }: QuemSomosProps) {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="tema-central fixed inset-0 z-[60] bg-[#010a0b]/75 backdrop-blur-sm data-[state=open]:animate-[central-aparecer_0.25s_ease-out]" />
+        <Dialog.Overlay className="tema-central fixed inset-0 z-[60] bg-[#02040d]/75 backdrop-blur-sm data-[state=open]:animate-[central-aparecer_0.25s_ease-out]" />
         <Dialog.Content
           className="tema-central fixed inset-x-0 bottom-0 z-[70] flex max-h-[92dvh] flex-col rounded-t-3xl border border-border-strong bg-background shadow-2xl outline-none data-[state=open]:animate-[central-subir_0.35s_cubic-bezier(0.22,1,0.36,1)] sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[calc(100%-2rem)] sm:max-w-xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:data-[state=open]:animate-[central-aparecer_0.25s_ease-out]"
         >

@@ -62,6 +62,7 @@
   --color-primary-soft: var(--primary-soft);
   --color-primary-foreground: var(--primary-foreground);
   --color-deep: var(--deep);
+  --color-violeta: var(--violeta);
   --color-success: var(--success);
   --color-danger: var(--danger);
 
@@ -175,25 +176,26 @@
 }
 
 /* ───────────── Central de Acesso (/central) ─────────────
-   Tema próprio da YV Tech: azul-petróleo e verde profundo, com detalhes em verde-água.
+   Tema próprio nas cores da logo YV Tech: azul-marinho, com detalhes em ciano e roxo.
    Fica sempre escuro, seja qual for o tema escolhido no portfólio. */
 .tema-central {
-  --background: #031417;
-  --surface: #0a2126;
-  --surface-2: #0e2b31;
-  --surface-3: #13363d;
-  --foreground: #e7f5f3;
-  --muted: #a3c2bf;
-  --subtle: #7fa3a0;
-  --border: #173a40;
-  --border-strong: #22545b;
-  --primary: #3fe0c5;
-  --primary-strong: #8cf2e0;
-  --primary-soft: #0d3a3a;
-  --primary-foreground: #02201c;
-  --deep: #05323a;
-  --grid-line: rgba(140, 242, 224, 0.045);
-  --glow: rgba(63, 224, 197, 0.14);
+  --background: #050816;
+  --surface: #0b1024;
+  --surface-2: #111834;
+  --surface-3: #172042;
+  --foreground: #eaf0ff;
+  --muted: #aab5d8;
+  --subtle: #8390b6;
+  --border: #1b2547;
+  --border-strong: #2b3768;
+  --primary: #3fc8ff;
+  --primary-strong: #93ddff;
+  --primary-soft: #121c45;
+  --primary-foreground: #040a1c;
+  --violeta: #8b5cf6;
+  --deep: #0b1b52;
+  --grid-line: rgba(147, 221, 255, 0.045);
+  --glow: rgba(63, 200, 255, 0.14);
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -30px rgba(0, 0, 0, 0.85);
 
   color-scheme: dark;
@@ -204,10 +206,10 @@
 .fundo-central {
   background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(63, 224, 197, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(8, 94, 84, 0.32), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 100% 70%, rgba(6, 64, 86, 0.38), transparent 70%),
-    linear-gradient(180deg, #04191d 0%, #031417 55%, #02100f 100%);
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(63, 200, 255, 0.15), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 65%, rgba(76, 60, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #08102a 0%, #050816 55%, #03050f 100%);
 }
 
 .tema-central ::selection {
