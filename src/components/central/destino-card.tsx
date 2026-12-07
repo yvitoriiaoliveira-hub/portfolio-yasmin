@@ -33,18 +33,18 @@ export function CardConteudo({ icone, etiqueta, titulo, descricao, acao, destaqu
       {/* Brilho discreto no topo do card */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+        className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-violeta/0 via-primary/60 to-violeta/0 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
       />
       <span
         aria-hidden="true"
-        className="absolute -top-24 -right-20 -z-10 size-56 rounded-full bg-primary/10 blur-3xl transition-colors duration-300 group-hover:bg-primary/20"
+        className="absolute -top-24 -right-20 -z-10 size-56 rounded-full bg-violeta/12 blur-3xl transition-colors duration-300 group-hover:bg-violeta/22"
       />
 
       <span className="flex items-start justify-between gap-4">
         <span
           className={cn(
             "inline-flex size-14 items-center justify-center rounded-2xl text-primary-strong ring-1",
-            destaque ? "bg-gradient-to-br from-primary/25 to-primary/5 ring-primary/30" : "bg-primary-soft ring-primary/20",
+            destaque ? "bg-gradient-to-br from-primary/25 to-violeta/20 ring-primary/30" : "bg-primary-soft ring-primary/20",
           )}
         >
           <DestinoIcone icone={icone} className="size-7" />
@@ -89,7 +89,7 @@ export function DestinoCard({ destino, atraso = 0, className }: DestinoCardProps
         titulo={destino.titulo}
         descricao={destino.descricao}
         acao={destino.acao}
-        destaque={destino.etiqueta === "Sistema"}
+        destaque={destino.etiqueta !== "Atendimento"}
       />
     </ExternalLink>
   );
