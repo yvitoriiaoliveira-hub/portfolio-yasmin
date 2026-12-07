@@ -46,6 +46,16 @@ export const centralDeAcesso = {
     tituloSolucoes: "Conheça nossas soluções",
   },
 
+  /**
+   * Teste grátis do YV Commerce e do YV Vitta, em destaque no topo e nos dois cards.
+   * O número de dias é configurado na Central: se mudar lá, mude aqui também.
+   * Deixe vazio ("") para esconder.
+   */
+  testeGratis: {
+    selo: "7 dias grátis",
+    destaque: "Teste o YV Commerce e o YV Vitta grátis por 7 dias.",
+  },
+
   chamada: "Encontre sua solução.",
   textoComplementar: "Conheça nossos sistemas e encontre o canal ideal para falar com nossa equipe.",
 
@@ -116,6 +126,8 @@ export type Destino = {
   acao: string;
   /** Nome do evento contado no Umami. */
   evento: string;
+  /** Selo de teste grátis (só nos sistemas). */
+  selo?: string;
 };
 
 /** Monta o link do WhatsApp com a mensagem inicial. */
@@ -134,7 +146,8 @@ export function enderecoValido(url: string) {
 
 /** Cards da página, na ordem em que aparecem. O suporte só entra quando tiver endereço. */
 export function destinos(config = centralDeAcesso): Destino[] {
-  const { sistemas, sobMedida, whatsapp, suporte } = config;
+  const { sistemas, sobMedida, whatsapp, suporte, testeGratis } = config;
+  const selo = testeGratis.selo.trim() || undefined;
   const lista: Destino[] = [
     {
       id: "commerce",
@@ -144,6 +157,7 @@ export function destinos(config = centralDeAcesso): Destino[] {
       etiqueta: "Sistema",
       acao: "Acessar sistema",
       evento: "central-commerce",
+      selo,
     },
     {
       id: "vitta",
@@ -153,6 +167,7 @@ export function destinos(config = centralDeAcesso): Destino[] {
       etiqueta: "Sistema",
       acao: "Acessar sistema",
       evento: "central-vitta",
+      selo,
     },
     {
       id: "sob-medida",
