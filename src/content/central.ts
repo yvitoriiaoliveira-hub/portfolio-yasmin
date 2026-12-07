@@ -56,8 +56,8 @@ export const centralDeAcesso = {
   },
 
   instagram: {
-    usuario: "@useyvtech",
-    url: "https://www.instagram.com/useyvtech/",
+    usuario: "@yvtech_tech",
+    url: "https://www.instagram.com/yvtech_tech/",
   },
 
   sistemas: {
