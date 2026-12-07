@@ -53,7 +53,7 @@ export const centralDeAcesso = {
    */
   testeGratis: {
     selo: "7 dias grátis",
-    destaque: "Teste o YV Commerce e o YV Vitta grátis por 7 dias.",
+    destaque: "Acesse nossos sistemas grátis por 7 dias.",
   },
 
   chamada: "Encontre sua solução.",
