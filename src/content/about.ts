@@ -1,9 +1,8 @@
 export const about = {
   title: "Gosto de acompanhar uma ideia do começo ao fim.",
   paragraphs: [
-    "No meu trabalho, participo da criação e da evolução dos sistemas que a empresa usa no dia a dia — do ponto eletrônico ao CRM que acompanha a produção.",
-    "O que mais me motiva é participar do processo inteiro: entender o problema com quem vai usar o sistema, estruturar a solução, desenvolver o back-end, construir as interfaces, integrar os serviços e acompanhar a aplicação até a publicação.",
-    "Fora do trabalho, transformo ideias em projetos próprios, como CRMs com atendimento por WhatsApp e Inteligência Artificial, sites e bots. É neles que exploro novas tecnologias, de agentes de IA a automações.",
+    "Desenvolvo e evoluo sistemas que resolvem problemas reais, desde o planejamento até a publicação. Atuo em todo o ciclo de desenvolvimento, unindo back-end, front-end, integrações e automações.",
+    "Também desenvolvo projetos próprios, explorando tecnologias como Inteligência Artificial, agentes inteligentes, CRMs e bots para transformar ideias em soluções digitais.",
   ],
   highlights: [
     { icon: "route", title: "Do problema à produção", text: "Requisitos, regras de negócio, desenvolvimento, testes e publicação." },
