@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { projects } from "@/content/projects";
 import { siteConfig } from "@/content/site";
+import { sistemas } from "@/content/sistemas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -12,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...sistemas.map((sistema) => ({
+      url: `${siteConfig.url}/sistemas/${sistema.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
     })),
   ];
 }

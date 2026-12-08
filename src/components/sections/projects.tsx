@@ -2,7 +2,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectCarousel } from "@/components/projects/project-carousel";
 import { ProjectMockup } from "@/components/projects/project-mockup";
-import { SistemaCard } from "@/components/projects/sistema-card";
+import { SistemaCard } from "@/components/sistemas/sistema-card";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { projects } from "@/content/projects";
 import { sistemas } from "@/content/sistemas";
@@ -20,7 +20,7 @@ export function Projects() {
         />
 
         <Reveal className="mt-12">
-          <p className="font-mono text-xs tracking-wider text-subtle uppercase">Sistemas no ar · clique para saber mais</p>
+          <p className="font-mono text-xs tracking-wider text-subtle uppercase">Sistemas no ar · clique para conhecer</p>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {sistemas.map((sistema) => (
               <SistemaCard key={sistema.id} sistema={sistema} />
