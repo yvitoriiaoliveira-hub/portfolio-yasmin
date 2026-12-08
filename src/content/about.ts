@@ -12,10 +12,10 @@ export const about = {
     { icon: "rocket", title: "Projetos próprios", text: "CRMs, sistemas de gestão, sites e automações criados por iniciativa própria." },
   ],
   process: [
-    { step: "01", title: "Entender", text: "Conversar com quem vai usar e descobrir o problema real." },
-    { step: "02", title: "Estruturar", text: "Definir regras de negócio, dados e fluxo das telas." },
-    { step: "03", title: "Desenvolver", text: "Construir back-end, interfaces e banco de dados." },
-    { step: "04", title: "Integrar", text: "Conectar APIs, mensageria, automações e IA." },
-    { step: "05", title: "Publicar", text: "Testar, documentar, colocar em produção e evoluir." },
+    { step: "01", title: "Entender" },
+    { step: "02", title: "Estruturar" },
+    { step: "03", title: "Desenvolver" },
+    { step: "04", title: "Integrar" },
+    { step: "05", title: "Publicar" },
   ],
 } as const;

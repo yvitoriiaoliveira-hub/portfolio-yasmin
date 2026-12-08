@@ -62,19 +62,17 @@ export function About() {
               ))}
             </div>
 
-            <Stagger className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <Stagger className="mt-10 grid grid-cols-2 gap-3 sm:gap-4">
               {about.highlights.map((item) => {
                 const Icon = highlightIcons[item.icon];
                 return (
                   <StaggerItem key={item.title}>
-                    <div className="group flex h-full gap-4 rounded-2xl border border-border bg-surface p-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/40 sm:block sm:p-5">
-                      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-transform duration-300 group-hover:scale-110">
-                        <Icon className="size-5" aria-hidden="true" />
+                    <div className="group h-full rounded-2xl border border-border bg-surface p-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/40 sm:p-5">
+                      <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary-soft text-primary transition-transform duration-300 group-hover:scale-110 sm:size-10">
+                        <Icon className="size-[18px] sm:size-5" aria-hidden="true" />
                       </span>
-                      <div>
-                        <h3 className="text-base font-semibold tracking-tight sm:mt-4">{item.title}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-muted sm:mt-1.5">{item.text}</p>
-                      </div>
+                      <h3 className="mt-3 text-[0.95rem] leading-snug font-semibold tracking-tight sm:mt-4 sm:text-base">{item.title}</h3>
+                      <p className="mt-1 text-[0.8rem] leading-relaxed text-muted sm:mt-1.5 sm:text-sm">{item.text}</p>
                     </div>
                   </StaggerItem>
                 );
@@ -87,25 +85,25 @@ export function About() {
         <Reveal className="mt-16 sm:mt-24">
           <h3 className="font-mono text-xs tracking-[0.18em] text-subtle uppercase">Como eu trabalho</h3>
         </Reveal>
-        <Stagger className="relative mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" stagger={0.07}>
-          <div
-            aria-hidden="true"
-            className="absolute top-7 right-8 left-8 hidden h-px bg-gradient-to-r from-transparent via-border-strong to-transparent lg:block"
-          />
-          {about.process.map((step) => (
-            <StaggerItem key={step.step}>
-              <div className="relative flex h-full items-start gap-4 rounded-2xl border border-border bg-background/60 p-4 backdrop-blur lg:block lg:p-5">
-                <span className="relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-xs text-primary">
+        <Reveal className="mt-8">
+          <ol className="relative -mx-3 grid grid-cols-5 sm:mx-0">
+            {/* Linha do tempo: passa pelo centro dos círculos */}
+            <span
+              aria-hidden="true"
+              className="absolute top-5 right-[10%] left-[10%] h-px bg-gradient-to-r from-primary/30 via-primary to-primary/30 sm:top-7"
+            />
+            {about.process.map((step) => (
+              <li key={step.step} className="group relative flex flex-col items-center text-center">
+                <span className="relative z-10 inline-flex size-10 items-center justify-center rounded-full border border-primary/40 bg-background font-mono text-xs text-primary shadow-[0_0_0_4px_var(--background)] transition-[transform,background-color,color] duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground sm:size-14 sm:text-sm">
                   {step.step}
                 </span>
-                <div>
-                  <p className="font-display text-base font-semibold tracking-tight lg:mt-4 lg:text-lg">{step.title}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted lg:mt-1">{step.text}</p>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+                <span className="mt-3 font-display text-[0.72rem] font-semibold tracking-tight sm:mt-4 sm:text-base lg:text-lg">
+                  {step.title}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </div>
     </section>
   );
