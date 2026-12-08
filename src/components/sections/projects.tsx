@@ -13,10 +13,10 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="projetos-titulo"
-          index="03"
+          index="02"
           eyebrow="Projetos próprios"
           title="Minhas Criações"
-          description="Também fazem parte da minha experiência: cada produto passou por levantamento de requisitos, arquitetura, desenvolvimento e publicação. Veja o problema, as funcionalidades e as tecnologias de cada um."
+          description="Sistemas e produtos que criei do zero: cada um passou por levantamento de requisitos, arquitetura, desenvolvimento e publicação. Veja o problema, as funcionalidades e as tecnologias de cada um."
         />
 
         <Reveal className="mt-12">

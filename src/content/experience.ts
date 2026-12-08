@@ -1,5 +1,5 @@
 export const experienceIntro =
-  "Na empresa e nos meus próprios produtos, participo de todas as etapas: do levantamento de requisitos à publicação e às melhorias contínuas.";
+  "Na empresa, participo de todas as etapas: do levantamento de requisitos à publicação e às melhorias contínuas.";
 
 export const experience = {
   company: "GMX Soluções Industriais",
@@ -39,15 +39,4 @@ export const experience = {
     "Testes, documentação e publicação de sistemas",
   ],
   stack: ["Node.js", "NestJS", "React", "Next.js", "React Native", "PostgreSQL", "Docker", "n8n", "OpenAI API"],
-} as const;
-
-/** Segunda experiência: os produtos próprios (os detalhes de cada um ficam na seção Projetos). */
-export const ownProducts = {
-  title: "Projetos próprios",
-  role: "Desenvolvedora Full Stack",
-  period: "2026 — atual",
-  periodDateTime: "2026",
-  summary:
-    "Criação de produtos completos por iniciativa própria, da ideia à publicação: levantamento de requisitos, modelagem de dados, back-end, interfaces, integrações e implantação.",
-  stack: ["Next.js", "React", "Prisma", "PostgreSQL", "OpenAI API", "Docker", "n8n"],
 } as const;
