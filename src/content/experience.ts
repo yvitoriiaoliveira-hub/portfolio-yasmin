@@ -11,23 +11,23 @@ export const experience = {
   systems: [
     {
       icon: "fingerprint",
-      title: "Ponto eletrônico",
-      text: "Sistema completo de registro de ponto: os colaboradores batem o ponto pelo aplicativo, mesmo sem internet, e o RH acompanha tudo em um painel administrativo, com banco de horas, fechamento de período e espelho de ponto em PDF.",
+      title: "Ponto Eletrônico",
+      text: "Sistema completo de controle de jornada, com registro de ponto pelo aplicativo, banco de horas, fechamento de períodos e espelho de ponto em PDF, integrado a um painel administrativo.",
     },
     {
       icon: "users",
-      title: "Recrutamento e gestão de pessoas",
-      text: "Plataforma web que organiza o processo seletivo, de vagas e candidatos às etapas de cada seleção, e apoia a gestão de pessoas com painéis de indicadores de RH.",
+      title: "Sistema Completo de RH e Recrutamento",
+      text: "Plataforma para gestão de pessoas e processos seletivos, com gerenciamento de vagas, candidatos, etapas de seleção e indicadores de RH.",
     },
     {
       icon: "factory",
-      title: "CRM e gestão empresarial",
-      text: "Sistema de gestão integrado para acompanhar a produção e a rotina de setores como suprimentos, marketing e atendimento, com agendas, reuniões com ata gerada por IA, gestão de redes sociais e central de chamados.",
+      title: "Plataforma de Gestão Empresarial",
+      text: "Sistema integrado para centralizar processos e operações da empresa, com gestão de produção, suprimentos, marketing e atendimento, além de agendas, reuniões, automações e indicadores.",
     },
     {
       icon: "bot",
-      title: "Assistente virtual e agente de IA",
-      text: "Assistente no WhatsApp que conversa com candidatos e indica vagas compatíveis, e agente de IA interno no Telegram que consulta os dados da empresa com acesso somente leitura.",
+      title: "Assistente Virtual e Agentes de IA",
+      text: "Soluções inteligentes integradas ao WhatsApp e Telegram, com atendimento automatizado, triagem de candidatos e agentes de IA conectados aos dados da empresa.",
     },
   ],
   activities: [

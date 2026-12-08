@@ -50,7 +50,7 @@ export function SistemaCard({ sistema }: { sistema: Sistema }) {
           <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60", t.ponto)} />
           <span className={cn("relative inline-flex size-2 rounded-full", t.ponto)} />
         </span>
-        No ar · {sistema.publico}
+        No ar
       </span>
 
       <span className={cn("mt-4 block text-base leading-relaxed sm:text-lg", t.texto)}>{sistema.resumo}</span>
