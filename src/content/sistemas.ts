@@ -26,9 +26,9 @@ export const sistemas: Sistema[] = [
     id: "commerce",
     nome: "YV Commerce",
     publico: "Lojas de roupas, calçados e acessórios",
-    resumo: "Gestão completa da loja: PDV, estoque, etiquetas, crediário e financeiro em um só lugar.",
+    resumo: "Venda mais e perca menos tempo: PDV, estoque, etiquetas e financeiro da sua loja em um só lugar.",
     descricao:
-      "Sistema online para lojas que querem vender com mais controle. Funciona em várias filiais, com cada pessoa da equipe vendo só o que precisa, e mostra em tempo real como estão as vendas, o estoque e o caixa.",
+      "Chega de caderno, planilha e estoque no chute. Com o YV Commerce você vende rápido no caixa, sabe exatamente o que tem em cada loja e acompanha o lucro em tempo real, de qualquer lugar. Tudo pensado para o dia a dia de quem vende moda.",
     recursos: [
       "PDV e caixa rápidos",
       "Estoque por filial e grade",
@@ -45,9 +45,9 @@ export const sistemas: Sistema[] = [
     id: "vitta",
     nome: "YV Vitta",
     publico: "Clínicas, consultórios e profissionais da saúde",
-    resumo: "Agenda online, pacientes e financeiro da clínica organizados em um só lugar.",
+    resumo: "Agenda cheia e rotina leve: o paciente marca sozinho e você cuida do que importa, o atendimento.",
     descricao:
-      "Sistema para clínicas e consultórios organizarem a rotina. O paciente marca o horário sozinho pela página da clínica, e a equipe acompanha agenda, atendimentos e pagamentos de qualquer lugar.",
+      "Diga adeus ao vai e vem de mensagens para marcar horário. Com o YV Vitta seus pacientes agendam online a qualquer hora, recebem lembretes e faltam menos. Você acompanha agenda, equipe e faturamento em um só lugar, do computador ou do celular.",
     recursos: [
       "Agenda por profissional",
       "Agendamento online pelo paciente",
