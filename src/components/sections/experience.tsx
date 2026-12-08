@@ -1,22 +1,18 @@
 import {
-  ArrowUpRight,
   Bot,
   Building2,
   CalendarDays,
   CircleCheck,
   Factory,
   FingerprintPattern,
-  Rocket,
   Users,
 } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { TechIcon } from "@/components/stack/tech-icon";
-import { experience, experienceIntro, ownProducts } from "@/content/experience";
-import { projects } from "@/content/projects";
+import { experience, experienceIntro } from "@/content/experience";
 
 const systemIcons = { fingerprint: FingerprintPattern, users: Users, factory: Factory, bot: Bot } as const;
 
@@ -75,7 +71,7 @@ export function Experience() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="experiencia-titulo"
-          index="02"
+          index="03"
           eyebrow="Experiência"
           title="Experiência profissional"
           description={experienceIntro}
@@ -129,43 +125,6 @@ export function Experience() {
             </article>
           </Reveal>
 
-          {/* Projetos próprios */}
-          <Reveal>
-            <article className="overflow-hidden rounded-3xl card-surface">
-              <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
-                <ExperienceHeader
-                  icon={<Rocket className="size-6" aria-hidden="true" />}
-                  title={ownProducts.title}
-                  role={ownProducts.role}
-                  period={ownProducts.period}
-                  periodDateTime={ownProducts.periodDateTime}
-                  summary={ownProducts.summary}
-                  stack={ownProducts.stack}
-                />
-
-                <div className="p-5 sm:p-9">
-                  <Label>Produtos que criei</Label>
-                  <Stagger className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {projects.map((project) => (
-                      <StaggerItem key={project.slug}>
-                        <Link
-                          href={`/projetos/${project.slug}`}
-                          className="group flex h-full flex-col rounded-2xl border border-border bg-background/70 p-5 transition-[border-color,background-color] duration-300 hover:border-primary/40 hover:bg-background"
-                        >
-                          <span className="flex items-start justify-between gap-3">
-                            <span className="text-[0.95rem] font-semibold tracking-tight">{project.name}</span>
-                            <ArrowUpRight className="size-4 shrink-0 text-subtle transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                          </span>
-                          <span className="mt-1 font-mono text-[0.7rem] tracking-wide text-primary uppercase">{project.category}</span>
-                          <span className="mt-2 hidden text-sm leading-relaxed text-muted sm:block">{project.summary}</span>
-                        </Link>
-                      </StaggerItem>
-                    ))}
-                  </Stagger>
-                </div>
-              </div>
-            </article>
-          </Reveal>
         </div>
       </div>
     </section>

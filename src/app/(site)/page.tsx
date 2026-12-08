@@ -35,8 +35,8 @@ export default function HomePage() {
       />
       <Hero />
       <About />
-      <Experience />
       <Projects />
+      <Experience />
       <Stack />
       <Education />
       <Contact />
