@@ -74,23 +74,20 @@ O site roda na VPS em Docker (`/opt/portfolio`): contêiner do site + PostgreSQL
 |---|---|
 | `deploy/docker-compose.yml` | Site + banco (o banco não fica exposto para a internet) |
 | `deploy/.env.vps.example` | Modelo do `.env` do servidor (segredos ficam só lá) |
-| `deploy/deploy.sh` | Recebe a imagem pronta, troca a versão e confere se subiu |
+| `deploy/deploy.sh` | Troca a versão, confere se subiu e volta para a anterior se a nova não responder |
 | `deploy/nginx-portfolio.yvtech.com.br.conf` | Endereço no Nginx (o HTTPS é acrescentado pelo certbot) |
 | `deploy/publicar-daqui.sh` | Publica a partir deste computador: monta a imagem aqui e envia pronta |
-| `deploy/ativar-publicacao-automatica.sh` | Rodar uma vez: cria a chave restrita de publicação, cadastra na VPS e guarda nos segredos do GitHub |
-| `.github/workflows/publicar.yml` | Publicação automática: cada merge na `main` publica na VPS |
+| `deploy/ativar-publicacao-automatica.sh` | Antigo (publicação pelo GitHub Actions, desligada em 14/12/2026) |
 
-Publicar uma versão nova: **é automático**. Cada merge na `main` roda a esteira do GitHub Actions (Actions → Publicar na VPS), que monta a imagem, envia para a VPS e confere se o site respondeu. Leva uns 5 minutos.
+Publicar uma versão nova: **só quando a dona pede**. Merge na `main` não publica. Para publicar, abra um PR de `main` para o ramo `producao` e faça o merge. Em até 2 minutos a VPS vê o `producao` mudar, monta a imagem daquele commit e roda o `deploy/deploy.sh`. Leva uns 5 minutos. Passo a passo no `CLAUDE.md`.
 
-Antes da primeira publicação automática, rode uma vez `bash deploy/ativar-publicacao-automatica.sh` (sem isso a esteira para avisando que faltam os segredos).
-
-Para publicar a partir deste computador, sem a esteira:
+Para publicar a partir deste computador (emergência):
 
 ```bash
 bash deploy/publicar-daqui.sh
 ```
 
-A VPS não compila nada: só recebe a imagem e troca, em segundos.
+Nesse caso a imagem é montada no computador e a VPS só troca a versão.
 
 ## Estrutura
 
